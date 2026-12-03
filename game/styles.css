@@ -1,0 +1,247 @@
+/* Vowel Thief — a night-heist look: deep violet, gold coins, big readable tiles.
+   The whole game is one centred column that fits a 1280x720 window with room
+   to spare, and it scales down to a phone without reflowing the tiles. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #171226;
+  color: #f4efe6;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  text-align: center;
+}
+
+.hidden { display: none !important; }
+
+.kicker {
+  margin: 6px 0 0;
+  color: #a99ec4;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 8px 0 4px;
+  color: #f2c94c;
+  font-size: 76px;
+  line-height: 0.95;
+  letter-spacing: 4px;
+  text-shadow: 0 4px 0 #7a5c00, 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.tagline { margin: 10px 0 20px; font-size: 20px; color: #f4efe6; }
+.tagline strong { color: #f2c94c; }
+
+.howto {
+  margin: 0 auto 22px;
+  padding: 18px 24px 12px;
+  background: #221a38;
+  border: 2px solid #3a2d5e;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.howto h2 {
+  margin: 0 0 8px;
+  color: #f2c94c;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.howto ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.howto li { margin-bottom: 5px; }
+.howto li strong { color: #f2c94c; }
+
+.controls {
+  margin: 12px 0 6px;
+  padding-top: 10px;
+  border-top: 1px solid #3a2d5e;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a99ec4;
+}
+.controls strong { color: #f4efe6; }
+
+.mode-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  min-width: 260px;
+  padding: 16px 20px;
+  border: 2px solid #4a3d73;
+  border-radius: 14px;
+  background: #2c2347;
+  color: #f4efe6;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.mode-btn span { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #a99ec4; }
+.mode-btn:hover { border-color: #f2c94c; }
+.mode-btn.gold { background: #f2c94c; border-color: #f2c94c; color: #171226; }
+.mode-btn.gold span { color: #5c4a00; }
+.mode-btn:active { transform: translateY(1px); }
+
+.best-line { margin: 20px 0 0; font-size: 15px; color: #a99ec4; letter-spacing: 1px; }
+.best-line strong { color: #f2c94c; font-size: 18px; }
+
+.foot { margin: 14px 0 0; font-size: 13px; color: #a99ec4; }
+
+/* ---- play screen ---- */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+.hud-item {
+  flex: 1;
+  padding: 10px 8px;
+  background: #221a38;
+  border: 2px solid #3a2d5e;
+  border-radius: 12px;
+}
+.hud-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #a99ec4; }
+.hud-value { display: block; margin-top: 2px; font-size: 26px; font-weight: 800; color: #f4efe6; }
+.hud-value.small { font-size: 22px; }
+.hud-value.hearts { color: #ff5d73; letter-spacing: 2px; }
+.hud-value.hearts.low { animation: pulse 0.8s infinite; }
+
+.timer-bar {
+  height: 12px;
+  overflow: hidden;
+  background: #221a38;
+  border: 2px solid #3a2d5e;
+  border-radius: 8px;
+}
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: #f2c94c;
+  transition: width 0.2s linear;
+}
+#timer-fill.low { background: #e5534b; }
+
+.category-line { margin: 22px 0 12px; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #a99ec4; }
+.category-line span { color: #f2c94c; }
+
+.tiles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 92px;
+  margin-bottom: 10px;
+}
+.tile {
+  width: 64px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 44px;
+  font-weight: 800;
+}
+.tile.given { background: #2c2347; border: 2px solid #4a3d73; color: #f4efe6; }
+.tile.blank { background: #171226; border: 2px dashed #4a3d73; color: #f2c94c; }
+.tile.blank.filled { background: #2c2347; border-style: solid; border-color: #f2c94c; animation: pop 0.18s ease-out; }
+.tiles.shake .tile.blank { border-color: #e5534b; animation: shake 0.4s ease-in-out; }
+
+.feedback {
+  min-height: 30px;
+  margin: 4px 0 16px;
+  font-size: 19px;
+  font-weight: 700;
+}
+.feedback.idle { color: #a99ec4; font-weight: 500; }
+.feedback.good { color: #4caf7d; }
+.feedback.bad { color: #e5534b; }
+.feedback.hint { color: #f2c94c; }
+
+.vowel-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; }
+.vowel-btn {
+  width: 76px;
+  height: 76px;
+  border: 2px solid #4a3d73;
+  border-radius: 16px;
+  background: #2c2347;
+  color: #f4efe6;
+  font-size: 36px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vowel-btn:hover:not(:disabled) { border-color: #f2c94c; color: #f2c94c; }
+.vowel-btn:active:not(:disabled) { transform: translateY(2px); }
+.vowel-btn:disabled { opacity: 0.45; cursor: default; }
+
+.action-row { display: flex; justify-content: center; gap: 12px; }
+.action-btn {
+  padding: 10px 18px;
+  border: 2px solid #4a3d73;
+  border-radius: 10px;
+  background: transparent;
+  color: #f4efe6;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.action-btn:hover:not(:disabled) { border-color: #f2c94c; }
+.action-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ---- game over ---- */
+.over-title { font-size: 64px; }
+.stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 8px 0 26px;
+  flex-wrap: wrap;
+}
+.stat {
+  min-width: 150px;
+  padding: 16px 12px;
+  background: #221a38;
+  border: 2px solid #3a2d5e;
+  border-radius: 14px;
+}
+.stat-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #a99ec4; }
+.stat-value { display: block; margin-top: 4px; font-size: 36px; font-weight: 800; color: #f2c94c; }
+
+/* Read aloud, never shown. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 52px; }
+  .tile { width: 44px; height: 62px; font-size: 30px; }
+  .vowel-btn { width: 58px; height: 58px; font-size: 28px; }
+  .hud-value { font-size: 20px; }
+  .mode-btn { min-width: 0; width: 100%; }
+}

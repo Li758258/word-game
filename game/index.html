@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — put the vowels back</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title: the how-to-play panel lives here, so the cover shot carries it. -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME IN ONE SENTENCE</p>
+    <h1>VOWEL<br>THIEF</h1>
+    <p class="tagline">The thief stole every vowel. <strong>Put them back</strong> before the clock runs out.</p>
+
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><strong>Read the word.</strong> Its vowels are blank — the consonants stay.</li>
+        <li><strong>Type the missing vowels</strong>, left to right. The category is your clue.</li>
+        <li><strong>Fill every blank</strong> to solve it. Fast solves pay more; a streak pays extra.</li>
+        <li><strong>Three hearts.</strong> A wrong word or an empty clock costs one. Lose them all and the thief wins.</li>
+      </ol>
+      <p class="controls">⌨️ <strong>A E I O U</strong> type a vowel · <strong>Backspace</strong> undo · <strong>H</strong> hint (−25) · <strong>M</strong> mute<br>
+      👆 Tap the big vowel buttons — touch works too. <strong>1</strong> Endless · <strong>2</strong> Daily Heist · <strong>Enter</strong> start</p>
+    </div>
+
+    <div class="mode-row">
+      <button id="btn-endless" type="button" class="mode-btn">▶ ENDLESS <span>as many words as you can</span></button>
+      <button id="btn-daily" type="button" class="mode-btn gold">📅 DAILY HEIST <span>10 words · same for everyone · <span id="daily-date">today</span></span></button>
+    </div>
+
+    <p class="best-line">BEST — ENDLESS <strong id="best-endless">0</strong> &nbsp;·&nbsp; DAILY <strong id="best-daily">0</strong></p>
+    <p class="foot">No install, no network, no account. Just you against the thief.</p>
+  </section>
+
+  <!-- Play: HUD, timer, category, tiles, feedback, vowel buttons. -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">—</span></div>
+      <div class="hud-item"><span class="hud-label">HEARTS</span><span id="hud-hearts" class="hud-value hearts">♥♥♥</span></div>
+      <div class="hud-item"><span class="hud-label" id="hud-word">Word 1</span><span class="hud-value small">⏱ <span id="timer-text">20s</span></span></div>
+    </div>
+    <div class="timer-bar"><div id="timer-fill"></div></div>
+
+    <p class="category-line">CATEGORY · <span id="category">—</span></p>
+    <div id="tiles" class="tiles" aria-label="Word with missing vowels"></div>
+    <p id="feedback" class="feedback idle">Type the missing vowels, left to right.</p>
+
+    <div id="vowel-row" class="vowel-row"></div>
+    <div class="action-row">
+      <button id="hint-btn" type="button" class="action-btn">💡 Hint (−25)</button>
+      <button id="clear-btn" type="button" class="action-btn">⌫ Undo</button>
+      <button id="mute-btn" type="button" class="action-btn">🔊 Sound on</button>
+    </div>
+    <p class="foot">Keyboard: A E I O U · Backspace · H hint · M mute</p>
+  </section>
+
+  <!-- Game over: the run's scoreboard. -->
+  <section id="screen-over" class="screen hidden">
+    <h1 id="over-title" class="over-title">GAME OVER</h1>
+    <p id="over-sub" class="tagline">Out of hearts — the thief got away this time.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span id="over-score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">WORDS SOLVED</span><span id="over-words" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">BEST STREAK</span><span id="over-streak" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">BEST</span><span id="over-best" class="stat-value">0</span></div>
+    </div>
+    <div class="mode-row">
+      <button id="btn-again" type="button" class="mode-btn gold">↻ PLAY AGAIN</button>
+      <button id="btn-menu" type="button" class="mode-btn">☰ MENU</button>
+    </div>
+    <p class="foot">Enter plays again · Daily Heist deals fresh words every morning.</p>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
